@@ -11,7 +11,7 @@ if ! [ -z "$(git status --porcelain)" ]; then
 fi
 
 # Verify all .lean files are imported.
-lake exe mk_all --lib EllipticReduction --git --check || exit 1
+scripts/check_root_imports.sh EllipticReduction || exit 1
 
 # Fetch build cache
 lake exe cache get
